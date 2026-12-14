@@ -1,12 +1,17 @@
 """Application settings, read from environment variables (see .env.example)."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# The project-root .env (ai-refund-desk/.env), found regardless of the working directory.
+# A .env in the working directory, if any, takes precedence. Real env vars beat both.
+_ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"
+
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=(_ROOT_ENV, ".env"), extra="ignore")
 
     # Database. Docker uses PostgreSQL; local dev and tests fall back to SQLite.
     database_url: str = "sqlite:///./refund_desk.db"
