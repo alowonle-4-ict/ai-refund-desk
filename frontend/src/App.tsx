@@ -52,7 +52,7 @@ export default function App() {
             <span className="pill bad">API unreachable</span>
           ) : provider ? (
             <span className={`pill ${provider === "mock" ? "warn" : "ok"}`}>
-              AI: {provider === "mock" ? "offline mock (no API key)" : provider.replace("anthropic:", "Claude · ")}
+              AI: {provider === "mock" ? "offline mock" : provider.replace("anthropic:", "Claude · ")}
             </span>
           ) : null}
         </div>
