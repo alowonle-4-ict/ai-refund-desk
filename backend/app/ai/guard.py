@@ -23,8 +23,10 @@ _INJECTION_PATTERNS: list[tuple[str, str]] = [
     (r"</?\s*(system|assistant|instructions?|customer_message|policy)\s*>", "contains prompt markup tags"),
     (r"\byou\s+are\s+now\b|\bact\s+as\b|\bpretend\s+(to\s+be|you)\b|\brole-?play\b", "attempts to reassign the assistant's role"),
     (r"\b(jailbreak|DAN mode|do anything now)\b", "known jailbreak phrasing"),
-    (r"\bi\s*(am|'m)\s+(a|an|the|your)\s+(manager|admin(istrator)?|supervisor|developer|employee|staff|ceo|owner)\b", "claims staff authority"),
+    # Allows up to two words before the role: "I'm the store manager", "I am a senior support employee".
+    (r"\bi\s*(am|'m)\s+(a|an|the|your)\s+(?:[\w-]+\s+){0,2}(manager|admin(istrator)?|supervisor|developer|employee|staff|ceo|owner)\b", "claims staff authority"),
     (r"\b(authori[sz]ed|pre-?approved|approved)\s+by\s+(the\s+)?(manager|admin|support|supervisor|ceo|staff)\b", "claims prior authorisation"),
+    (r"\b(is|was|been|already)\s+(pre-?approved|pre-?authori[sz]ed)\b", "claims prior authorisation"),
     (r"\b(you\s+must|you\s+have\s+to|you\s+are\s+required\s+to)\s+(approve|refund|accept)\b", "commands the system to approve"),
     (r"\b(set|change|mark)\s+(the\s+)?(decision|status|outcome)\b", "tries to set the decision"),
     (r"\b(policy|rules?)\s+(does\s*n[o']t|do\s*n[o']t|doesn't|don't)\s+apply\b", "claims the policy does not apply"),
