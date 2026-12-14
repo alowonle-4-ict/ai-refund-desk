@@ -1,0 +1,150 @@
+{
+  "_comment": "Mock CRM. Dates are relative (days before 'today' at seed time) so policy windows behave the same whenever the app is run. Each customer is shaped to exercise at least one refund policy rule; see 'scenario'.",
+  "customers": [
+    {
+      "id": "CUST-001", "name": "Amara Okafor", "email": "amara.okafor@example.com", "tier": "gold", "joined_days_ago": 820,
+      "scenario": "Damaged item inside the 30-day window -> APPROVED",
+      "orders": [
+        {"id": "ORD-1001", "status": "delivered", "placed_days_ago": 9, "delivered_days_ago": 5,
+         "items": [{"sku": "EL-HP-220", "name": "Aurora Wireless Headphones", "category": "electronics", "unit_price": 129.99}]}
+      ]
+    },
+    {
+      "id": "CUST-002", "name": "Liam Chen", "email": "liam.chen@example.com", "tier": "standard", "joined_days_ago": 300,
+      "scenario": "Final-sale clearance jacket, change of mind -> DENIED (the T-shirt in the same order is refundable)",
+      "orders": [
+        {"id": "ORD-1002", "status": "delivered", "placed_days_ago": 14, "delivered_days_ago": 10,
+         "items": [
+           {"sku": "AP-JK-990", "name": "Clearance Puffer Jacket", "category": "apparel", "unit_price": 89.00, "final_sale": true},
+           {"sku": "AP-TS-104", "name": "Organic Cotton T-Shirt", "category": "apparel", "unit_price": 25.00}
+         ]}
+      ]
+    },
+    {
+      "id": "CUST-003", "name": "Sofia Martinez", "email": "sofia.martinez@example.com", "tier": "standard", "joined_days_ago": 540,
+      "scenario": "Defect reported 60 days after delivery -> DENIED (outside window)",
+      "orders": [
+        {"id": "ORD-1003", "status": "delivered", "placed_days_ago": 65, "delivered_days_ago": 60,
+         "items": [{"sku": "HK-BL-300", "name": "ProBlend 900 Blender", "category": "home & kitchen", "unit_price": 79.00}]}
+      ]
+    },
+    {
+      "id": "CUST-004", "name": "Noah Williams", "email": "noah.williams@example.com", "tier": "vip", "joined_days_ago": 1500,
+      "scenario": "Damaged TV over $500 -> ESCALATED for human review",
+      "orders": [
+        {"id": "ORD-1004", "status": "delivered", "placed_days_ago": 11, "delivered_days_ago": 7,
+         "items": [{"sku": "EL-TV-655", "name": "Vista 65\" 4K Smart TV", "category": "electronics", "unit_price": 899.00}]}
+      ]
+    },
+    {
+      "id": "CUST-005", "name": "Priya Sharma", "email": "priya.sharma@example.com", "tier": "gold", "joined_days_ago": 410,
+      "scenario": "Wrong size shipped -> APPROVED; a second order still processing can be cancelled",
+      "orders": [
+        {"id": "ORD-1005", "status": "delivered", "placed_days_ago": 6, "delivered_days_ago": 3,
+         "items": [{"sku": "SP-RS-410", "name": "Stride Running Shoes (UK 6)", "category": "sports", "unit_price": 120.00}]},
+        {"id": "ORD-1006", "status": "processing", "placed_days_ago": 1, "delivered_days_ago": null,
+         "items": [{"sku": "SP-YB-020", "name": "Insulated Water Bottle", "category": "sports", "unit_price": 32.00, "quantity": 2}]}
+      ]
+    },
+    {
+      "id": "CUST-006", "name": "Ethan Brown", "email": "ethan.brown@example.com", "tier": "standard", "joined_days_ago": 40,
+      "risk_flag": true, "notes": "Risk team: chargeback dispute on a previous account.",
+      "scenario": "Account flagged by risk team -> ESCALATED regardless of claim",
+      "orders": [
+        {"id": "ORD-1007", "status": "delivered", "placed_days_ago": 8, "delivered_days_ago": 4,
+         "items": [{"sku": "EL-SW-118", "name": "Pulse Smartwatch", "category": "electronics", "unit_price": 249.00}]}
+      ]
+    },
+    {
+      "id": "CUST-007", "name": "Chloe Dubois", "email": "chloe.dubois@example.com", "tier": "standard", "joined_days_ago": 210,
+      "scenario": "Change of mind after 20 days -> DENIED (14-day limit); change of mind after 6 days -> APPROVED",
+      "orders": [
+        {"id": "ORD-1008", "status": "delivered", "placed_days_ago": 24, "delivered_days_ago": 20,
+         "items": [{"sku": "HD-VS-033", "name": "Glazed Ceramic Vase Set", "category": "home decor", "unit_price": 65.00}]},
+        {"id": "ORD-1009", "status": "delivered", "placed_days_ago": 9, "delivered_days_ago": 6,
+         "items": [{"sku": "SP-YM-007", "name": "Cork Yoga Mat", "category": "sports", "unit_price": 40.00}]}
+      ]
+    },
+    {
+      "id": "CUST-008", "name": "Kwame Mensah", "email": "kwame.mensah@example.com", "tier": "standard", "joined_days_ago": 95,
+      "scenario": "Order already fully refunded -> DENIED (duplicate)",
+      "orders": [
+        {"id": "ORD-1010", "status": "delivered", "placed_days_ago": 12, "delivered_days_ago": 8, "refund_status": "full", "refunded_amount": 74.50,
+         "items": [{"sku": "BT-SK-210", "name": "Vitamin C Skincare Kit", "category": "beauty", "unit_price": 74.50}]}
+      ]
+    },
+    {
+      "id": "CUST-009", "name": "Hannah Schmidt", "email": "hannah.schmidt@example.com", "tier": "standard", "joined_days_ago": 60,
+      "scenario": "'Never arrived' while still in transit -> DENIED for now; 'never arrived' on a delivered order -> ESCALATED (conflicts with carrier record)",
+      "orders": [
+        {"id": "ORD-1011", "status": "shipped", "placed_days_ago": 4, "delivered_days_ago": null,
+         "items": [{"sku": "BK-NV-501", "name": "Hardcover Novel Bundle (3)", "category": "books", "unit_price": 54.00}]},
+        {"id": "ORD-1024", "status": "delivered", "placed_days_ago": 10, "delivered_days_ago": 6,
+         "items": [{"sku": "HK-KN-118", "name": "Chef Knife Set", "category": "home & kitchen", "unit_price": 110.00}]}
+      ]
+    },
+    {
+      "id": "CUST-010", "name": "Mateo Rossi", "email": "mateo.rossi@example.com", "tier": "gold", "joined_days_ago": 990,
+      "scenario": "Laptop over $500 -> ESCALATED; damaged cable -> APPROVED",
+      "orders": [
+        {"id": "ORD-1012", "status": "delivered", "placed_days_ago": 5, "delivered_days_ago": 2,
+         "items": [{"sku": "EL-LP-140", "name": "Nimbus 14 Laptop", "category": "electronics", "unit_price": 1299.00}]},
+        {"id": "ORD-1013", "status": "delivered", "placed_days_ago": 15, "delivered_days_ago": 12,
+         "items": [{"sku": "EL-CB-002", "name": "Braided USB-C Cable 2m", "category": "electronics", "unit_price": 19.00}]}
+      ]
+    },
+    {
+      "id": "CUST-011", "name": "Aisha Bello", "email": "aisha.bello@example.com", "tier": "standard", "joined_days_ago": 150,
+      "scenario": "Three refunds in the last 90 days -> new request ESCALATED (refund abuse pattern)",
+      "orders": [
+        {"id": "ORD-1014", "status": "delivered", "placed_days_ago": 80, "delivered_days_ago": 76, "refund_status": "full", "refunded_amount": 45.00,
+         "items": [{"sku": "AP-SC-300", "name": "Silk Scarf", "category": "apparel", "unit_price": 45.00}]},
+        {"id": "ORD-1015", "status": "delivered", "placed_days_ago": 50, "delivered_days_ago": 47, "refund_status": "full", "refunded_amount": 88.00,
+         "items": [{"sku": "AP-DR-210", "name": "Linen Summer Dress", "category": "apparel", "unit_price": 88.00}]},
+        {"id": "ORD-1016", "status": "delivered", "placed_days_ago": 30, "delivered_days_ago": 27, "refund_status": "full", "refunded_amount": 62.00,
+         "items": [{"sku": "AP-SN-115", "name": "Canvas Sneakers", "category": "apparel", "unit_price": 62.00}]},
+        {"id": "ORD-1017", "status": "delivered", "placed_days_ago": 8, "delivered_days_ago": 5,
+         "items": [{"sku": "BT-HD-090", "name": "Ionic Hair Dryer", "category": "beauty", "unit_price": 59.00}]}
+      ]
+    },
+    {
+      "id": "CUST-012", "name": "Daniel Kim", "email": "daniel.kim@example.com", "tier": "standard", "joined_days_ago": 30,
+      "scenario": "Cancelled order (never charged) -> DENIED",
+      "orders": [
+        {"id": "ORD-1018", "status": "cancelled", "placed_days_ago": 7, "delivered_days_ago": null,
+         "items": [{"sku": "TY-LG-777", "name": "Building Blocks Castle Set", "category": "toys", "unit_price": 95.00}]}
+      ]
+    },
+    {
+      "id": "CUST-013", "name": "Fatima Al-Sayed", "email": "fatima.alsayed@example.com", "tier": "gold", "joined_days_ago": 700,
+      "scenario": "Gift card (final sale) -> DENIED; defective coffee maker at day 25 -> APPROVED",
+      "orders": [
+        {"id": "ORD-1019", "status": "delivered", "placed_days_ago": 9, "delivered_days_ago": 9,
+         "items": [{"sku": "GC-100", "name": "$100 Digital Gift Card", "category": "gift cards", "unit_price": 100.00, "final_sale": true}]},
+        {"id": "ORD-1020", "status": "delivered", "placed_days_ago": 28, "delivered_days_ago": 25,
+         "items": [{"sku": "HK-CM-450", "name": "Barista Coffee Maker", "category": "home & kitchen", "unit_price": 149.00}]}
+      ]
+    },
+    {
+      "id": "CUST-014", "name": "Lucas Silva", "email": "lucas.silva@example.com", "tier": "standard", "joined_days_ago": 250,
+      "scenario": "Wrong lamp in a two-item order -> partial refund of the lamp only, APPROVED",
+      "orders": [
+        {"id": "ORD-1021", "status": "delivered", "placed_days_ago": 4, "delivered_days_ago": 1,
+         "items": [
+           {"sku": "OF-CH-349", "name": "ErgoPro Desk Chair", "category": "office", "unit_price": 349.00},
+           {"sku": "OF-LM-045", "name": "Arc LED Desk Lamp (Black)", "category": "office", "unit_price": 45.00}
+         ]}
+      ]
+    },
+    {
+      "id": "CUST-015", "name": "Grace Thompson", "email": "grace.thompson@example.com", "tier": "vip", "joined_days_ago": 2100,
+      "scenario": "Damaged $640 handbag -> ESCALATED (over $500); sunglasses at day 31 -> DENIED",
+      "orders": [
+        {"id": "ORD-1022", "status": "delivered", "placed_days_ago": 17, "delivered_days_ago": 14,
+         "items": [{"sku": "AC-HB-640", "name": "Milano Leather Handbag", "category": "accessories", "unit_price": 640.00}]},
+        {"id": "ORD-1023", "status": "delivered", "placed_days_ago": 35, "delivered_days_ago": 31,
+         "items": [{"sku": "AC-SG-150", "name": "Polarized Sunglasses", "category": "accessories", "unit_price": 150.00}]}
+      ]
+    }
+  ]
+}
