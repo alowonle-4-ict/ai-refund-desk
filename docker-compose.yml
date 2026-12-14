@@ -15,12 +15,16 @@ services:
 
   backend:
     build: ./backend
-    env_file:
-      - path: .env
-        required: false
+    # Values come from .env next to this file if it exists (Compose reads it
+    # automatically); otherwise the defaults after ":-" apply. Works on all
+    # Compose versions, with or without a .env file.
     environment:
       DATABASE_URL: postgresql+psycopg://refunds:refunds@db:5432/refunds
       CORS_ORIGINS: http://localhost:3000
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-admin-demo-token}
     depends_on:
       db:
         condition: service_healthy
